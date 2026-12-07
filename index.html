@@ -1461,8 +1461,21 @@
           head("Nota honesta"); para(t.honest);
           head("Continue com a ITB Learning");
           para("Conheça as outras trilhas gamificadas da ITB Learning: Gestão Financeira Pessoal, qual o seu perfil?; Como Você Aprende Melhor?; Qual Faculdade e Qual Carreira Escolher?; Qual Atuação Escolher no Mundo de Dados?.");
-          doc.save("itb-" + t.id + "-" + p.name.toLowerCase().replace(/[^a-z]+/g, "-") + ".pdf");
-          if (msg) msg.textContent = t.free ? "PDF baixado. Guarde o seu relatório — ele é seu, de graça." : "PDF baixado. Guarde o seu relatório.";
+          var fileName = "itb-" + t.id + "-" + p.name.toLowerCase().replace(/[^a-z]+/g, "-") + ".pdf";
+          var pdfUrl = URL.createObjectURL(doc.output("blob"));
+          var opened = window.open(pdfUrl, "_blank");
+          if (!opened) { doc.save(fileName); }
+          setTimeout(function () { URL.revokeObjectURL(pdfUrl); }, 60000);
+          if (msg) {
+            var note = t.free
+              ? "O seu relatório abriu numa nova aba. Guarde o seu relatório — ele é seu, de graça."
+              : "O seu relatório abriu numa nova aba. Guarde o seu relatório.";
+            var ua = navigator.userAgent || "";
+            if (/Instagram|FBAN|FBAV/.test(ua)) {
+              note += " Se o PDF não abrir, toca nos três pontos e escolhe 'Abrir no Chrome' (ou 'Abrir no navegador').";
+            }
+            msg.textContent = note;
+          }
         } catch (e) {
           if (msg) msg.textContent = "A biblioteca do PDF não carregou neste momento. O seu resultado continua visível aqui na página.";
         }
