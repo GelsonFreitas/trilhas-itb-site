@@ -1633,20 +1633,68 @@
           head("Continue com a ITB Learning");
           para("Conheça as outras trilhas gamificadas da ITB Learning: Gestão Financeira Pessoal, qual o seu perfil?; Como Você Aprende Melhor?; Qual Faculdade e Qual Carreira Escolher?; Qual Atuação Escolher no Mundo de Dados?; Qual é o seu perfil profissional?.");
           var fileName = "itb-" + t.id + "-" + p.name.toLowerCase().replace(/[^a-z]+/g, "-") + ".pdf";
-          var pdfUrl = URL.createObjectURL(doc.output("blob"));
+          var blob = doc.output("blob");
+          var ua = navigator.userAgent || "";
+          var inApp = /Instagram|FBAN|FBAV/.test(ua);
+          function showInAppHelp() {
+            if (!msg || document.getElementById("pdfInAppHelp")) return;
+            var box = document.createElement("div");
+            box.id = "pdfInAppHelp";
+            box.style.marginTop = "10px";
+            box.style.textAlign = "center";
+            var hint = document.createElement("p");
+            hint.className = "pdf-msg";
+            hint.textContent = "Está a ver esta página dentro do Instagram/Facebook, que bloqueia downloads. Se o PDF não chegar, abra a página no Chrome:";
+            var cb = document.createElement("button");
+            cb.type = "button";
+            cb.className = "btn-again";
+            cb.textContent = "Abrir no Chrome";
+            cb.addEventListener("click", function () {
+              window.location.href = "intent://trilhas-itb.onrender.com/#Intent;scheme=https;package=com.android.chrome;end";
+            });
+            box.appendChild(hint);
+            box.appendChild(cb);
+            msg.parentNode.insertBefore(box, msg.nextSibling);
+          }
+          if (inApp) {
+            /* Navegador interno do Instagram/Facebook: window.open e o download
+               direto são bloqueados — partilhar o ficheiro é a saída. */
+            showInAppHelp();
+            var file = null;
+            try { file = new File([blob], fileName, { type: "application/pdf" }); } catch (e3) { file = null; }
+            var canShare = false;
+            if (file && navigator.share) {
+              try { canShare = !navigator.canShare || navigator.canShare({ files: [file] }); }
+              catch (e4) { canShare = false; }
+            }
+            if (canShare) {
+              navigator.share({ files: [file] })
+                .then(function () {
+                  if (msg) msg.textContent = t.free
+                    ? "Folha de partilha aberta — escolha onde guardar o seu relatório. Ele é seu, de graça."
+                    : "Folha de partilha aberta — escolha onde guardar ou enviar o seu relatório.";
+                })
+                .catch(function () {
+                  if (msg) msg.textContent = "Se a partilha não abriu, use o botão 'Abrir no Chrome' abaixo para baixar o PDF no Chrome.";
+                });
+            } else if (msg) {
+              msg.textContent = "Este navegador não permite partilhar o PDF. Use o botão 'Abrir no Chrome' abaixo para baixar o PDF no Chrome.";
+            }
+            return;
+          }
+          var pdfUrl = URL.createObjectURL(blob);
           var opened = window.open(pdfUrl, "_blank");
-          if (!opened) { doc.save(fileName); }
-          setTimeout(function () { URL.revokeObjectURL(pdfUrl); }, 60000);
-          if (msg) {
-            var note = t.free
+          if (!opened) {
+            doc.save(fileName);
+            if (msg) msg.textContent = t.free
+              ? "PDF baixado. Guarde o seu relatório — ele é seu, de graça."
+              : "PDF baixado. Guarde o seu relatório.";
+          } else if (msg) {
+            msg.textContent = t.free
               ? "O seu relatório abriu numa nova aba. Guarde o seu relatório — ele é seu, de graça."
               : "O seu relatório abriu numa nova aba. Guarde o seu relatório.";
-            var ua = navigator.userAgent || "";
-            if (/Instagram|FBAN|FBAV/.test(ua)) {
-              note += " Se o PDF não abrir, toca nos três pontos e escolhe 'Abrir no Chrome' (ou 'Abrir no navegador').";
-            }
-            msg.textContent = note;
           }
+          setTimeout(function () { URL.revokeObjectURL(pdfUrl); }, 60000);
         } catch (e) {
           if (msg) msg.textContent = "A biblioteca do PDF não carregou neste momento. O seu resultado continua visível aqui na página.";
         }
