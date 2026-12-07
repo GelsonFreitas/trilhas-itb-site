@@ -226,6 +226,26 @@
       .invite-item small { color: #ffd98a; font-weight: 700; }
       .invite-item:hover { background: rgba(255,255,255,.12); }
 
+      /* ---------- Aviso navegador interno ---------- */
+      .inapp-notice {
+        margin: 18px 0 4px; background: var(--amber-soft); border: 2px solid var(--amber);
+        border-radius: 12px; padding: 16px 18px; text-align: left;
+      }
+      .inapp-notice h3 { font-size: 1.08rem; margin-bottom: 6px; }
+      .inapp-notice p { margin: 0 0 12px; color: var(--ink); font-size: .97rem; }
+      .inapp-notice .notice-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+      .inapp-notice .btn-chrome {
+        display: inline-flex; align-items: center; justify-content: center;
+        font: inherit; font-weight: 700; text-decoration: none; min-height: 48px;
+        background: var(--navy); color: #fff; border-radius: 9px; padding: 10px 18px;
+      }
+      @media (prefers-color-scheme: dark) { .inapp-notice .btn-chrome { background: #2a4a75; } }
+      .inapp-notice .btn-stay {
+        font: inherit; font-weight: 700; cursor: pointer; min-height: 48px;
+        background: var(--surface); color: var(--ink); border: 2px solid var(--line);
+        border-radius: 9px; padding: 10px 18px;
+      }
+
       /* ---------- Locked result ---------- */
       .locked-blur { filter: blur(7px); user-select: none; pointer-events: none; }
       .locked-msg {
@@ -369,6 +389,14 @@
             <div id="emailWrap" hidden>
               <label class="name-label" for="emailInput">O seu e-mail (é ele que gera o Pix para desbloquear o resultado)</label>
               <input class="name-input" id="emailInput" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" />
+            </div>
+            <div class="inapp-notice" id="inappNotice" hidden>
+              <h3>⚠️ Abra este teste no Chrome</h3>
+              <p>Você está a ver esta página dentro do Instagram/Facebook. Dentro deste navegador, algumas funções — como o pagamento por Pix e o PDF do resultado — podem não funcionar bem. Recomendamos abrir o teste no Chrome ou noutro navegador.</p>
+              <div class="notice-actions">
+                <a class="btn-chrome" href="intent://trilhas-itb.onrender.com/#Intent;scheme=https;package=com.android.chrome;end">Abrir no Chrome</a>
+                <button class="btn-stay" id="btnStayHere" type="button">Continuar aqui mesmo</button>
+              </div>
             </div>
             <div class="result-actions" style="justify-content:flex-start;">
               <button class="btn-pdf" id="btnStart" type="button" style="background:var(--navy); color:#fff;">Começar o teste</button>
@@ -1159,6 +1187,8 @@
       var questionCard = document.getElementById("questionCard");
       var resultCard = document.getElementById("resultCard");
       var SERVER_BASE = "https://quiz-itb-servidor.onrender.com";
+      var inAppBrowser = /Instagram|FBAN|FBAV/.test(navigator.userAgent || "");
+      var inappNoticeDismissed = false;
       var state = { trail: null, idx: 0, answers: [], name: "", email: "", attempt: "" };
       var pollTimer = null, pollStartedAt = 0, pollInFlight = false, payTick = null;
 
@@ -1211,6 +1241,7 @@
           ? "No final: o seu arquétipo na hora, o PDF para baixar de graça e o convite para as outras trilhas da ITB Learning."
           : "Você faz o teste todo primeiro. No final, gera o Pix aqui mesmo nesta página (QR Code e código copia e cola, sem sair para outro site) e, assim que o pagamento é confirmado, o resultado completo e o PDF desbloqueiam sozinhos.";
         document.getElementById("emailWrap").hidden = t.free;
+        document.getElementById("inappNotice").hidden = !(inAppBrowser && !inappNoticeDismissed);
         document.getElementById("nameInput").value = "";
         document.getElementById("emailInput").value = "";
         introCard.hidden = false;
@@ -1650,7 +1681,7 @@
             cb.className = "btn-again";
             cb.textContent = "Abrir no Chrome";
             cb.addEventListener("click", function () {
-              window.location.href = "intent://trilhas-itb.onrender.com/#Intent;scheme=https;package=com.android.chrome;end";
+              window.location.assign("intent://trilhas-itb.onrender.com/#Intent;scheme=https;package=com.android.chrome;end");
             });
             box.appendChild(hint);
             box.appendChild(cb);
@@ -1701,6 +1732,10 @@
       }
 
       document.getElementById("btnStart").addEventListener("click", startQuiz);
+      document.getElementById("btnStayHere").addEventListener("click", function () {
+        inappNoticeDismissed = true;
+        document.getElementById("inappNotice").hidden = true;
+      });
       document.getElementById("btnQuit").addEventListener("click", function () { stopPolling(); showView(false); });
       document.getElementById("btnPrev").addEventListener("click", function () {
         if (state.idx > 0) { state.idx--; renderQuestion(); }
