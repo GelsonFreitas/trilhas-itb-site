@@ -1484,7 +1484,7 @@
             '<p>Conheça as outras trilhas gamificadas da ITB Learning — e conheça também a ITB Learning: capacitação prática em dados, gestão e vendas para entrar e crescer no mercado de trabalho.</p>' +
             '<div class="invite-list">' +
             TRAILS.filter(function (x) { return !x.free; }).map(function (x) {
-              return '<button class="invite-item" type="button" data-start="' + x.id + '"><span>Trilha ' + x.num + ' · ' + esc(x.name) + '</span><small>Desbloqueio por Pix no final</small></button>';
+              return '<button class="invite-item" type="button" data-start="' + x.id + '"><span>Trilha ' + x.num + ' · ' + esc(x.name) + '</span><small>Conheça também esta trilha</small></button>';
             }).join("") +
             '</div></div>';
           document.getElementById("btnPdf").addEventListener("click", function () { downloadPdf(t, p, res); });
