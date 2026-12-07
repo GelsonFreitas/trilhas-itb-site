@@ -392,7 +392,7 @@
             </div>
             <div class="inapp-notice" id="inappNotice" hidden>
               <h3>⚠️ Abra este teste no Chrome</h3>
-              <p>Você está a ver esta página dentro do Instagram/Facebook. Dentro deste navegador, algumas funções — como o pagamento por Pix e o PDF do resultado — podem não funcionar bem. Recomendamos abrir o teste no Chrome ou noutro navegador.</p>
+              <p>Para a melhor experiência, recomendamos abrir este teste no Chrome ou noutro navegador.</p>
               <div class="notice-actions">
                 <a class="btn-chrome" href="intent://trilhas-itb.onrender.com/#Intent;scheme=https;package=com.android.chrome;end">Abrir no Chrome</a>
                 <button class="btn-stay" id="btnStayHere" type="button">Continuar aqui mesmo</button>
@@ -1179,6 +1179,118 @@
         return byTrail[key] || null;
       }
 
+      /* Livros recomendados por trilha e perfil — títulos reais, ligados à base de cada trilha. */
+      var BOOKS = {
+        arquetipo: {
+          sabio: [
+            ["Os Arquétipos e o Inconsciente Coletivo", "Carl G. Jung", "A obra de base desta trilha: como os arquétipos moldam a forma de pensar e decidir."],
+            ["Despertando o Herói Interior (Awakening the Heroes Within)", "Carol S. Pearson", "A lista prática de 12 arquétipos de onde vêm os perfis desta trilha, explicada passo a passo."],
+            ["Como Ler Livros", "Mortimer J. Adler e Charles Van Doren", "Um método clássico para estudar a fundo — feito para quem, como o Sábio, quer entender de verdade."]
+          ],
+          visionario: [
+            ["Criatividade S.A.", "Ed Catmull", "Como a Pixar transforma ideias em obras terminadas — criatividade com método e entrega."],
+            ["Roube como um Artista", "Austin Kleon", "Um guia curto e prático para começar a criar hoje, sem esperar pela ideia perfeita."],
+            ["O Herói e o Fora da Lei (The Hero and the Outlaw)", "Margaret Mark e Carol S. Pearson", "Como os arquétipos criam marcas e projetos com identidade própria."]
+          ],
+          lider: [
+            ["Os 7 Hábitos das Pessoas Altamente Eficazes", "Stephen R. Covey", "O clássico de organização pessoal e liderança pelo exemplo."],
+            ["Comece pelo Porquê", "Simon Sinek", "Como líderes inspiram pessoas em volta de um propósito claro."],
+            ["Despertando o Herói Interior (Awakening the Heroes Within)", "Carol S. Pearson", "O arquétipo do Governante/Líder explicado: ordem, responsabilidade e prosperidade."]
+          ]
+        },
+        financas: {
+          gastador: [
+            ["Pai Rico, Pai Pobre", "Robert Kiyosaki", "A diferença entre ativos e passivos — o primeiro passo para o dinheiro deixar de sumir."],
+            ["A Psicologia Financeira", "Morgan Housel", "Por que gastamos como gastamos — e como o comportamento pesa mais do que o salário."],
+            ["Os Segredos da Mente Milionária", "T. Harv Eker", "Como os hábitos e as crenças sobre dinheiro se formam — e como mudá-los com um sistema."]
+          ],
+          poupador: [
+            ["A Psicologia Financeira", "Morgan Housel", "Paciência, juros compostos e o que é \u201Co suficiente\u201D — a base para fazer a poupança render."],
+            ["O Investidor de Bom Senso", "John C. Bogle", "Fundos de índice, custos baixos e longo prazo: o caminho simples para começar a investir."],
+            ["Pai Rico, Pai Pobre", "Robert Kiyosaki", "Por que guardar não basta: o dinheiro precisa de trabalhar por você."]
+          ],
+          investidor: [
+            ["O Investidor de Bom Senso", "John C. Bogle", "Diversificação, custos baixos e disciplina de longo prazo, direto do fundador da Vanguard."],
+            ["Os Axiomas de Zurique", "Max Gunther", "Os 12 axiomas sobre risco para proteger o que você já construiu."],
+            ["Fora da Curva", "orgs. Pierre Moreau, Giuliana Napolitano e Florian Bartunek", "Lições de grandes investidores brasileiros: disciplina, paciência e estudo constante."]
+          ]
+        },
+        aprender: {
+          observador: [
+            ["Aprendendo a Aprender (Learning How to Learn)", "Barbara Oakley e Terrence Sejnowski", "Como o cérebro fixa o que estuda — com técnicas que combinam com quem aprende a ver e a ler."],
+            ["Make It Stick — A Ciência da Aprendizagem Bem-Sucedida", "Peter C. Brown, Henry L. Roediger III e Mark A. McDaniel", "Por que reler não funciona e o auto-teste funciona — com a evidência explicada."],
+            ["Mindset — A Nova Psicologia do Sucesso", "Carol S. Dweck", "Como a mentalidade de crescimento muda a forma de encarar o estudo e o erro."]
+          ],
+          praticante: [
+            ["Ultralearning", "Scott Young", "Projetos práticos e intensos para dominar habilidades difíceis em menos tempo."],
+            ["Hábitos Atômicos", "James Clear", "Como construir a rotina de prática diária que transforma estudo em habilidade."],
+            ["Make It Stick — A Ciência da Aprendizagem Bem-Sucedida", "Peter C. Brown, Henry L. Roediger III e Mark A. McDaniel", "As técnicas com mais evidência científica, para aplicar nos seus projetos."]
+          ],
+          conversador: [
+            ["Aprendendo a Aprender (Learning How to Learn)", "Barbara Oakley e Terrence Sejnowski", "Inclui como ensinar e discutir o assunto fixa a aprendizagem — o seu método natural."],
+            ["Ultralearning", "Scott Young", "Como montar um plano de estudo ativo, com projetos e retorno de outras pessoas."],
+            ["Mindset — A Nova Psicologia do Sucesso", "Carol S. Dweck", "Para transformar conversa e curiosidade em progresso consistente."]
+          ]
+        },
+        carreira: {
+          investigador: [
+            ["Designing Your Life — Como Criar a Vida que Você Quer", "Bill Burnett e Dave Evans", "O método de Stanford para testar carreiras antes de escolher — feito para quem investiga."],
+            ["Tão Bom que Não Podem Ignorar Você", "Cal Newport", "Por que seguir a \u201Cpaixão\u201D é um mau conselho e como construir uma carreira valiosa com habilidade."],
+            ["Mindset — A Nova Psicologia do Sucesso", "Carol S. Dweck", "Para encarar a escolha do curso como um processo de aprendizagem, não como uma sentença."]
+          ],
+          criador: [
+            ["Designing Your Life — Como Criar a Vida que Você Quer", "Bill Burnett e Dave Evans", "Protótipos de carreira: testar o dia a dia da profissão antes de se inscrever no curso."],
+            ["Mostre o Seu Trabalho!", "Austin Kleon", "Como construir um portfólio e ser descoberto — essencial para carreiras criativas e de comunicação."],
+            ["Tão Bom que Não Podem Ignorar Você", "Cal Newport", "Como transformar criatividade em habilidade rara e valiosa no mercado."]
+          ],
+          empreendedor: [
+            ["Designing Your Life — Como Criar a Vida que Você Quer", "Bill Burnett e Dave Evans", "Testar caminhos de carreira com protótipos, em vez de apostar tudo numa só escolha."],
+            ["O Mito do Empreendedor", "Michael E. Gerber", "Por que a maioria dos pequenos negócios não funciona — e o que fazer para funcionar."],
+            ["Comece pelo Porquê", "Simon Sinek", "Propósito, liderança e como construir algo que as pessoas queiram seguir."]
+          ]
+        },
+        dados: {
+          analista: [
+            ["Storytelling com Dados", "Cole Nussbaumer Knaflic", "Como transformar números em gráficos e histórias que os gestores entendem e usam."],
+            ["Como Mentir com Estatística", "Darrell Huff", "O clássico para ler gráficos com olhar crítico — e não ser enganado por eles."],
+            ["Data Science do Zero", "Joel Grus", "As bases de estatística e programação por trás da análise de dados, explicadas do início."]
+          ],
+          cientista: [
+            ["Mãos à Obra: Aprendizado de Máquina com Scikit-Learn, Keras e TensorFlow", "Aurélien Géron", "O guia prático de referência para construir modelos de machine learning em Python."],
+            ["Data Science do Zero", "Joel Grus", "Estatística, probabilidade e Python — a fundação de quem quer prever com rigor."],
+            ["Storytelling com Dados", "Cole Nussbaumer Knaflic", "Porque um modelo só vale alguma coisa quando alguém entende e decide com ele."]
+          ],
+          construtor: [
+            ["Designing Data-Intensive Applications", "Martin Kleppmann", "A referência sobre sistemas de dados fiáveis e escaláveis — pipelines, bases de dados e arquitetura."],
+            ["Data Science do Zero", "Joel Grus", "As bases de dados e programação que sustentam qualquer sistema de dados."],
+            ["Mãos à Obra: Aprendizado de Máquina com Scikit-Learn, Keras e TensorFlow", "Aurélien Géron", "Para entender por dentro os modelos que você vai pôr em produção."]
+          ]
+        },
+        perfil: {
+          analista: [
+            ["Rápido e Devagar — Duas Formas de Pensar", "Daniel Kahneman", "Os dois sistemas de decisão: quando confiar na intuição e quando parar para analisar."],
+            ["Storytelling com Dados", "Cole Nussbaumer Knaflic", "Para apresentar análises de forma que quem decide realmente as use."],
+            ["Como Mentir com Estatística", "Darrell Huff", "Treino de olhar crítico sobre números — a ferramenta diária do Analista."]
+          ],
+          estrategista: [
+            ["De Bom a Excelente (Good to Great)", "Jim Collins", "O que separa empresas e equipas que duram das que ficam pelo caminho."],
+            ["A Estratégia do Oceano Azul", "W. Chan Kim e Renée Mauborgne", "Como criar espaço de mercado em vez de lutar no mesmo lugar que todos."],
+            ["Os 7 Hábitos das Pessoas Altamente Eficazes", "Stephen R. Covey", "Priorização e planeamento pessoal — a base do método do Estrategista."]
+          ],
+          negociador: [
+            ["Como Chegar ao Sim", "Roger Fisher e William Ury", "O método de Harvard: focar nos interesses, não nas posições, e procurar ganhos mútuos."],
+            ["Nunca Divida a Diferença (Never Split the Difference)", "Chris Voss", "Escuta ativa e empatia tática, do negociador-chefe do FBI para reféns."],
+            ["As Armas da Persuasão", "Robert B. Cialdini", "Os princípios da influência — para usar com ética e reconhecer quando os usam consigo."]
+          ]
+        }
+      };
+
+      function getBooks(t, key) {
+        var byTrail = BOOKS[t.id];
+        if (!byTrail || !key) return [];
+        return byTrail[key] || [];
+      }
+
       /* ================= App ================= */
       var grid = document.getElementById("grid");
       var viewHome = document.getElementById("view-home");
@@ -1319,7 +1431,9 @@
             if (a && a.profile === winner && a.social) socialCount++;
           });
         }
-        return { key: winner, profile: state.trail.profiles[winner], socialStrong: winnerCount > 0 && socialCount * 2 > winnerCount };
+        var answered = 0;
+        Object.keys(counts).forEach(function (k) { answered += counts[k]; });
+        return { key: winner, profile: state.trail.profiles[winner], counts: counts, total: answered, socialStrong: winnerCount > 0 && socialCount * 2 > winnerCount };
       }
 
       function profileBlocks(t, p, res) {
@@ -1612,32 +1726,93 @@
         try {
           var jsPDF = window.jspdf.jsPDF;
           var doc = new jsPDF();
-          var W = 170, x = 20, y = 22;
+          var PAGE_W = 210, x = 20, W = 170;
+          var y = 30;
+          var NAVY = [14, 26, 44], AMBER = [192, 127, 19], GREEN = [30, 122, 70],
+              INK = [27, 35, 49], SOFT = [110, 120, 138], LIGHT = [240, 238, 231];
+          function ensure(need) { if (y + (need || 0) > 270) { doc.addPage(); y = 24; } }
           function title(s, size) {
+            doc.setTextColor(INK[0], INK[1], INK[2]);
             doc.setFont("helvetica", "bold"); doc.setFontSize(size);
             var lines = doc.splitTextToSize(s, W);
-            doc.text(lines, x, y); y += lines.length * (size * 0.5) + 4;
+            lines.forEach(function (ln) { ensure(size * 0.55 + 2); doc.text(ln, x, y); y += size * 0.52; });
+            y += 3;
           }
           function head(s) {
-            if (y > 262) { doc.addPage(); y = 22; }
+            ensure(16);
+            y += 4;
+            doc.setTextColor(NAVY[0], NAVY[1], NAVY[2]);
             doc.setFont("helvetica", "bold"); doc.setFontSize(12.5);
-            doc.text(s, x, y); y += 7;
+            doc.text(s, x, y); y += 2.2;
+            doc.setDrawColor(AMBER[0], AMBER[1], AMBER[2]); doc.setLineWidth(0.7);
+            doc.line(x, y, x + W, y); y += 6.5;
+            doc.setTextColor(INK[0], INK[1], INK[2]);
           }
           function para(s) {
             doc.setFont("helvetica", "normal"); doc.setFontSize(11);
+            doc.setTextColor(INK[0], INK[1], INK[2]);
             var lines = doc.splitTextToSize(s, W);
             lines.forEach(function (ln) {
-              if (y > 278) { doc.addPage(); y = 22; }
+              if (y > 276) { doc.addPage(); y = 24; }
               doc.text(ln, x, y); y += 5.6;
             });
             y += 3;
           }
-          doc.setFontSize(10); doc.setFont("helvetica", "bold");
-          doc.text("ITB LEARNING", x, y); y += 8;
-          title("Trilha " + t.num + " — " + t.name, 17);
-          if (state.name) para("Nome: " + state.name);
-          title("O seu resultado: " + p.name, 14);
+          /* ---- Cabeçalho ITB ---- */
+          doc.setFillColor(NAVY[0], NAVY[1], NAVY[2]);
+          doc.rect(0, 0, PAGE_W, 20, "F");
+          doc.setTextColor(255, 255, 255);
+          doc.setFont("helvetica", "bold"); doc.setFontSize(13);
+          doc.text("ITB LEARNING", x, 13);
+          doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
+          doc.text("Relatório de perfil · Trilhas de autoconhecimento", PAGE_W - x, 13, { align: "right" });
+          doc.setTextColor(INK[0], INK[1], INK[2]);
+          title("Trilha " + t.num + " — " + t.name, 16);
+          doc.setFont("helvetica", "normal"); doc.setFontSize(10);
+          doc.setTextColor(SOFT[0], SOFT[1], SOFT[2]);
+          var metaLine = "Relatório gerado em " + new Date().toLocaleDateString("pt-BR") + (state.name ? " · Para: " + state.name : "");
+          doc.text(metaLine, x, y); y += 9;
+          doc.setTextColor(INK[0], INK[1], INK[2]);
+          /* ---- Caixa do resultado ---- */
+          ensure(24);
+          doc.setFillColor(LIGHT[0], LIGHT[1], LIGHT[2]);
+          doc.roundedRect(x, y - 6, W, 20, 2, 2, "F");
+          doc.setFont("helvetica", "bold"); doc.setFontSize(9.5);
+          doc.setTextColor(SOFT[0], SOFT[1], SOFT[2]);
+          doc.text("O SEU RESULTADO", x + 6, y + 1);
+          doc.setFont("helvetica", "bold"); doc.setFontSize(15);
+          doc.setTextColor(NAVY[0], NAVY[1], NAVY[2]);
+          doc.text(doc.splitTextToSize(p.name, W - 12)[0], x + 6, y + 9);
+          y += 19;
+          doc.setTextColor(INK[0], INK[1], INK[2]);
           para(p.desc);
+          /* ---- Gráfico de barras das pontuações ---- */
+          head("O seu mapa de pontuações");
+          para("Quantas das suas respostas apontaram para cada perfil desta trilha. A barra maior — a verde — é o seu perfil dominante; as outras mostram as suas tendências secundárias.");
+          var counts = res.counts || {}, total = res.total || t.questions.length || 12;
+          Object.keys(t.profiles).forEach(function (k) {
+            var prof = t.profiles[k];
+            var shortName = prof.name.split("—")[0].split("(")[0].replace(/\s+$/, "");
+            var c = counts[k] || 0;
+            var pct = total > 0 ? Math.round((c / total) * 100) : 0;
+            ensure(13);
+            doc.setFont("helvetica", "bold"); doc.setFontSize(10.5);
+            doc.setTextColor(INK[0], INK[1], INK[2]);
+            doc.text(doc.splitTextToSize(shortName, 50)[0], x, y);
+            var barX = x + 54, barW = 76, barH = 6.5, barY = y - 5;
+            doc.setFillColor(LIGHT[0], LIGHT[1], LIGHT[2]);
+            doc.rect(barX, barY, barW, barH, "F");
+            var fillW = Math.max(0, Math.min(barW, barW * c / (total || 1)));
+            if (fillW > 0) {
+              if (k === res.key) doc.setFillColor(GREEN[0], GREEN[1], GREEN[2]);
+              else doc.setFillColor(NAVY[0], NAVY[1], NAVY[2]);
+              doc.rect(barX, barY, fillW, barH, "F");
+            }
+            doc.setFont("helvetica", "bold"); doc.setFontSize(10.5);
+            doc.text(c + " de " + total + " (" + pct + "%)", barX + barW + 5, y);
+            y += 10.5;
+          });
+          y += 2;
           head("Pontos fortes"); para(p.fortes);
           head("Pontos de atenção"); para(p.atencao);
           if (p.extra) {
@@ -1650,19 +1825,42 @@
             head("O seu lado social é forte");
             para("Áreas de ensino, saúde e cuidado combinam consigo. Dentro do seu perfil, priorize Pedagogia, Psicologia, Enfermagem e Serviço Social — profissões de cuidado e ensino.");
           }
-          head("Dicas e métodos de desenvolvimento");
+          head("Pontos de partida práticos — para começar já");
+          para("Não tente mudar tudo de uma vez. Comece pelo ponto 1 ainda esta semana, repita-o durante 7 dias e só depois avance para o seguinte. É assim que um perfil se aperfeiçoa: um hábito de cada vez.");
           p.dicas.forEach(function (d, i) { para((i + 1) + ". " + d[0] + ": " + d[1]); });
+          var books = getBooks(t, res.key);
+          if (books.length) {
+            head("Livros recomendados para o seu perfil");
+            para("Leituras ligadas ao tema desta trilha e ao seu perfil. Comece pelo primeiro — é o que mais diretamente desenvolve o seu ponto forte e o seu ponto de atenção.");
+            books.forEach(function (b, i) { para((i + 1) + ". " + b[0] + " — " + b[1] + ". " + b[2]); });
+          }
           head("Base desta trilha");
           t.base.forEach(function (b) { para(b); });
           head("Nota honesta"); para(t.honest);
           var mentPdf = getMentoria(t, res.key);
           if (mentPdf) {
             head("Mentoria ITB recomendada para você");
-            para(mentPdf[0] + " — " + mentPdf[1]);
+            ensure(14);
+            doc.setFillColor(226, 241, 231);
+            doc.roundedRect(x, y - 6, W, 15, 2, 2, "F");
+            doc.setFont("helvetica", "bold"); doc.setFontSize(12.5);
+            doc.setTextColor(NAVY[0], NAVY[1], NAVY[2]);
+            doc.text(doc.splitTextToSize(mentPdf[0], W - 12)[0], x + 6, y + 3);
+            y += 13;
+            doc.setTextColor(INK[0], INK[1], INK[2]);
+            para(mentPdf[1]);
             para("A ITB Learning oferece mentorias práticas de capacitação em Análise de Dados com Excel e Power BI, Gestão e Organização Profissional e Vendas. Esta é a que melhor se conecta com o seu perfil.");
           }
           head("Continue com a ITB Learning");
-          para("Conheça as outras trilhas gamificadas da ITB Learning: Gestão Financeira Pessoal, qual o seu perfil?; Como Você Aprende Melhor?; Qual Faculdade e Qual Carreira Escolher?; Qual Atuação Escolher no Mundo de Dados?; Qual é o seu perfil profissional?.");
+          para("Conheça as outras trilhas gamificadas da ITB Learning: Qual o seu arquétipo no mercado de trabalho?; Gestão Financeira Pessoal, qual o seu perfil?; Como Você Aprende Melhor?; Qual Faculdade e Qual Carreira Escolher?; Qual Atuação Escolher no Mundo de Dados?; Qual é o seu perfil profissional?.");
+          /* ---- Rodapé em todas as páginas ---- */
+          var nPages = doc.getNumberOfPages();
+          for (var pi = 1; pi <= nPages; pi++) {
+            doc.setPage(pi);
+            doc.setFont("helvetica", "normal"); doc.setFontSize(8);
+            doc.setTextColor(SOFT[0], SOFT[1], SOFT[2]);
+            doc.text("ITB Learning · Relatório de autoconhecimento — não é um diagnóstico. · Página " + pi + " de " + nPages, PAGE_W / 2, 290, { align: "center" });
+          }
           var fileName = "itb-" + t.id + "-" + p.name.toLowerCase().replace(/[^a-z]+/g, "-") + ".pdf";
           var blob = doc.output("blob");
           var ua = navigator.userAgent || "";
